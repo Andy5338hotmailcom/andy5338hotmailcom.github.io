@@ -1,28 +1,78 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wildgoose SE</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
-        iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>雁阵 · 嵌入页</title>
+  <style>
+    :root {
+      --brand: #7c5cff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f3f1fb;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 600;
+    }
+    header .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #fff; display: inline-block;
+    }
+    main { flex: 1; position: relative; }
+    iframe {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      border: 0;
+      background: #fff;
+    }
+    .fallback {
+      position: absolute; inset: 0;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 24px; text-align: center; color: #555;
+    }
+  </style>
 </head>
 <body>
-    <iframe src="http://[2409:8a1e:9873:3eb0:e692:b3ac:92fc:208c]:5000/"></iframe>
+  <header><span class="dot"></span>雁阵 · 云空间</header>
+  <main>
+    <!-- 改成你网盘的实际访问地址；公网嵌入必须是 https 且外部可访问 -->
+    <iframe id="cloud-frame" title="雁阵云空间" allow="clipboard-read; clipboard-write"></iframe>
+    <div class="fallback" id="fallback">网盘未能加载，请检查地址或网络。</div>
+  </main>
+
+  <script>
+    // 被嵌套的网盘地址（内网 / 公网均可，按实际环境改）
+    const CLOUD_URL = "http://[2409:8a1e:9873:3eb0:e692:b3ac:92fc:208c]:5000/";
+
+    const frame = document.getElementById("cloud-frame");
+    const fallback = document.getElementById("fallback");
+
+    function showFallback() {
+      frame.style.display = "none";
+      fallback.style.display = "flex";
+    }
+
+    frame.addEventListener("load", () => {
+      // 跨站下无法读取 iframe 内部内容，这里只能兜底超时判断
+    });
+
+    setTimeout(() => {
+      // 若网盘长时间无响应，可按需提示；不做强制跳转
+    }, 6000);
+
+    frame.src = CLOUD_URL;
+  </script>
 </body>
 </html>
