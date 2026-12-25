@@ -3,76 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>雁阵 · 嵌入页</title>
+  <title>跳转中 · 雁阵云空间</title>
+  <!-- 顶层整页跳转兜底：JS 被禁用时由 meta refresh 跳转 -->
+  <meta http-equiv="refresh" content="0; url=http://[2409:8a1e:9873:3eb0:e692:b3ac:92fc:208c]:5000/">
   <style>
-    :root {
-      --brand: #7c5cff;
-    }
+    :root { --brand: #7c5cff; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { height: 100%; }
     body {
       font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
       background: #f3f1fb;
-      display: flex;
-      flex-direction: column;
+      display: flex; align-items: center; justify-content: center;
+      color: #333;
     }
-    header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      background: var(--brand);
-      color: #fff;
+    .card {
+      background: #fff; border-radius: 16px; padding: 36px 32px;
+      box-shadow: 0 8px 30px rgba(124, 92, 255, .15);
+      text-align: center; max-width: 360px; width: calc(100% - 48px);
+    }
+    .dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--brand); display: inline-block; margin-bottom: 14px;
+    }
+    h1 { font-size: 20px; margin-bottom: 10px; }
+    p { color: #666; font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
+    .button {
+      display: inline-block; background: var(--brand); color: #fff;
+      text-decoration: none; padding: 12px 26px; border-radius: 10px;
       font-weight: 600;
     }
-    header .dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #fff; display: inline-block;
-    }
-    main { flex: 1; position: relative; }
-    iframe {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      border: 0;
-      background: #fff;
-    }
-    .fallback {
-      position: absolute; inset: 0;
-      display: none;
-      align-items: center; justify-content: center;
-      padding: 24px; text-align: center; color: #555;
-    }
+    .hint { margin-top: 16px; font-size: 12px; color: #999; }
   </style>
 </head>
 <body>
-  <header><span class="dot"></span>雁阵 · 云空间</header>
-  <main>
-    <!-- 改成你网盘的实际访问地址；公网嵌入必须是 https 且外部可访问 -->
-    <iframe id="cloud-frame" title="雁阵云空间" allow="clipboard-read; clipboard-write"></iframe>
-    <div class="fallback" id="fallback">网盘未能加载，请检查地址或网络。</div>
-  </main>
+  <div class="card">
+    <span class="dot"></span>
+    <h1>正在进入雁阵云空间</h1>
+    <p>页面将自动跳转到网盘地址；若没有反应，请点击下方按钮手动进入。</p>
+    <a id="go" class="button" href="http://[2409:8a1e:9873:3eb0:e692:b3ac:92fc:208c]:5000/">进入网盘</a>
+    <div class="hint">跳转后为 http 不安全连接，属正常提示。</div>
+  </div>
 
   <script>
-    // 被嵌套的网盘地址（内网 / 公网均可，按实际环境改）
-    const CLOUD_URL = "http://[2409:8a1e:9873:3eb0:e692:b3ac:92fc:208c]:5000/";
+    // 目标网盘地址：换地址只改这一行
+    const TARGET_URL = "http://[2409:8a1e:9873:3eb0:e692:b3ac:92fc:208c]:5000/";
 
-    const frame = document.getElementById("cloud-frame");
-    const fallback = document.getElementById("fallback");
-
-    function showFallback() {
-      frame.style.display = "none";
-      fallback.style.display = "flex";
-    }
-
-    frame.addEventListener("load", () => {
-      // 跨站下无法读取 iframe 内部内容，这里只能兜底超时判断
-    });
-
-    setTimeout(() => {
-      // 若网盘长时间无响应，可按需提示；不做强制跳转
-    }, 6000);
-
-    frame.src = CLOUD_URL;
+    // 顶层整页跳转（不是 iframe 嵌入），由浏览器按顶层导航处理，不触发 iframe 混合内容拦截
+    window.location.replace(TARGET_URL);
   </script>
 </body>
 </html>
