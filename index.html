@@ -33,24 +33,37 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
             padding: 24px;
             background: #f7f5fc;
             border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .project-item:last-child {
+            margin-bottom: 0;
         }
         .project-info h3 {
             margin: 0;
         }
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
         .enter-btn {
-            background:#7b68d8;
-            color:#fff;
-            border:0;
-            padding:10px 20px;
-            border-radius:9px;
-            font-size:16px;
-            cursor:pointer;
+            display: inline-flex;
+            align-items: center;
+            background: #7b68d8;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 9px;
+            font-size: 16px;
+            cursor: pointer;
         }
         .enter-btn:hover {
-            background:#6a57c2;
+            background: #6a57c2;
         }
     </style>
 </head>
@@ -62,27 +75,38 @@
             <div class="project-info">
                 <h3>艺术社团展板</h3>
             </div>
-            <button class="enter-btn" onclick="location.href='./infoboard.html'">进入项目</button>
+            <div class="project-actions">
+                <a class="enter-btn" href="./infoboard.html">进入项目</a>
+            </div>
         </div>
+
         <div class="project-item">
             <div class="project-info">
                 <h3>大雁系统</h3>
             </div>
-            <button class="enter-btn" onclick="location.href='./wg_sys_be'">BE</button>
-            <button class="enter-btn" onclick="location.href='./wg_sys_se'">SE</button>
-            <button class="enter-btn" onclick="location.href='./wg_sys_wind'">Wind</button>
+            <div class="project-actions">
+                <a class="enter-btn" href="./wg_sys_be">BE</a>
+                <a class="enter-btn" href="./wg_sys_se">SE</a>
+                <a class="enter-btn" href="./wg_sys_wind">Wind</a>
+            </div>
         </div>
+
         <div class="project-item">
             <div class="project-info">
                 <h3>学生点名系统</h3>
             </div>
-            <button class="enter-btn" onclick="location.href='./wg_sys_wind/apps/src/'">开始使用</button>
+            <div class="project-actions">
+                <a class="enter-btn" href="./wg_sys_wind/apps/src/">开始使用</a>
+            </div>
         </div>
+
         <div class="project-item">
             <div class="project-info">
                 <h3>雁阵云盘(BETA)</h3>
             </div>
-            <button class="enter-btn" onclick="location.href='./cloud.html'">开始使用</button>
+            <div class="project-actions">
+                <a class="enter-btn" href="./cloud.html">开始使用</a>
+            </div>
         </div>
     </div>
 </body>
