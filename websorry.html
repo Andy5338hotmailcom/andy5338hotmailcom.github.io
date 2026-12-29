@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>抱歉 · 雁阵云空间</title>
+  <style>
+    :root { --brand: #7c5cff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+      background: #f3f1fb;
+      display: flex; align-items: center; justify-content: center;
+      color: #333;
+    }
+    .card {
+      background: #fff; border-radius: 16px; padding: 40px 32px;
+      box-shadow: 0 8px 30px rgba(124, 92, 255, .15);
+      text-align: center; max-width: 360px; width: calc(100% - 48px);
+    }
+    .dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--brand); display: inline-block; margin-bottom: 16px;
+    }
+    h1 { font-size: 22px; margin-bottom: 12px; }
+    p { color: #666; font-size: 15px; line-height: 1.7; }
+    .hint { margin-top: 18px; font-size: 12px; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="dot"></span>
+    <h1>对不起</h1>
+    <p>服务繁忙，请呼叫技术人员。</p>
+    <div class="hint">请稍后再试，或联系管理员。</div>
+  </div>
+</body>
+</html>
